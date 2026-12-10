@@ -1,6 +1,10 @@
 07:15:10 07:45:30 154200 42100 C:\Program Files\Skype\Skype.exe
 07:30:00 07:55:45 5242880 819200 C:\Program Files\Google\Chrome\Application\chrome.exe
+07:40:00 07:48:15 95000 18000 C:\Program Files (x86)\Skype\Phone\Skype.exe
 08:05:12 08:35:00 1048576 256000 C:\Program Files\Skype\Skype.exe
+08:45:00 09:00:00 4200000 610000 C:\Program Files\Google\Chrome\Application\chrome.exe
 09:10:05 09:25:40 312000 95000 C:\Windows\System32\svchost.exe
 10:00:00 11:15:20 20971520 1500000 C:\Program Files (x86)\Steam\steam.exe
 12:30:00 12:45:10 850000 120000 C:\Program Files\Mozilla Firefox\firefox.exe
+14:10:00 14:15:30 64000 12000 C:\Program Files\Skype\Skype.exe
+18:20:00 19:50:10 15000000 3200000 C:\Program Files\Telegram Desktop\Telegram.exe
