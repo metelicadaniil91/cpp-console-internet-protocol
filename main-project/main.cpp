@@ -1,7 +1,11 @@
 #include <iostream>
 
+using namespace std;
+
 int main()
 {
-    std::cout << "Hello\n";
+    cout << "L8\n";
+    cout << "Variant 5\n";
+    cout << "D M\n";
     return 0;
 }
