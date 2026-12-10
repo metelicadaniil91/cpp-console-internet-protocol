@@ -9,29 +9,29 @@ using namespace std;
 
 int main()
 {
-    cout << "l8\n";
-    cout << "v5\n";
-    cout << "d m\n\n";
+    cout << "Laboratory work #8. GIT\n";
+    cout << "Variant #5. Internet Usage Protocol\n";
+    cout << "Author: Daniil Metelitsa\n";
+    cout << "Group: 26pinzh\n\n";
     internet_protocol* records[MAX_FILE_ROWS_COUNT];
     int size;
     try
     {
         read("data.txt", records, size);
-        cout << "***** Протокол работы в Интернет *****\n\n";
+        cout << "***** Internet Usage Protocol *****\n\n";
         for (int i = 0; i < size; i++)
         {
-            cout << "Программа......: " << records[i]->program << '\n';
-            cout << "Начало сеанса..: "
+            cout << "Program...: " << records[i]->program << '\n';
+            cout << "Start.....: "
                 << setw(2) << setfill('0') << records[i]->start.hour << ':'
                 << setw(2) << setfill('0') << records[i]->start.minute << ':'
                 << setw(2) << setfill('0') << records[i]->start.second << '\n';
-            cout << "Конец сеанса...: "
+            cout << "Finish....: "
                 << setw(2) << setfill('0') << records[i]->finish.hour << ':'
                 << setw(2) << setfill('0') << records[i]->finish.minute << ':'
                 << setw(2) << setfill('0') << records[i]->finish.second << '\n';
-            cout << "Получено.......: " << records[i]->received << " байт\n";
-            cout << "Отправлено.....: " << records[i]->sent << " байт\n";
-            cout << '\n';
+            cout << "Received..: " << records[i]->received << " bytes\n";
+            cout << "Sent......: " << records[i]->sent << " bytes\n\n";
         }
         for (int i = 0; i < size; i++)
         {
