@@ -1,6 +1,6 @@
 #include <iostream>
 #include <iomanip>
-
+#include "processing.h"
 using namespace std;
 
 #include "internet_protocol.h"
@@ -45,6 +45,7 @@ int main()
         cout << "2 - Filter: Skype program\n";
         cout << "3 - Filter: After 08:00:00\n";
         cout << "4 - Sort records\n";
+        cout << "5 - Total time by program\n";
         cout << "Enter item: ";
         int item;
         cin >> item;
@@ -97,6 +98,23 @@ int main()
             {
                 output(records[i]);
             }
+            break;
+        }
+        case 5:
+        {
+            char target_program[MAX_STRING_SIZE];
+            cout << "Enter full program path: ";
+            cin.ignore();
+            cin.getline(target_program, MAX_STRING_SIZE);
+            int total = process(records, size, target_program);
+            int h = total / 3600;
+            int m = (total % 3600) / 60;
+            int s = total % 60;
+            cout << "\nTotal internet time: "
+                << setw(2) << setfill('0') << h << ':'
+                << setw(2) << setfill('0') << m << ':'
+                << setw(2) << setfill('0') << s
+                << " (" << total << " sec)\n";
             break;
         }
         default:
