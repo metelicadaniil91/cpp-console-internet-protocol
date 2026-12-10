@@ -7,6 +7,10 @@ using namespace std;
 #include "file_reader.h"
 #include "constants.h"
 #include "filter.h"
+#include "sort.h"
+
+typedef int (*CompareFunc)(internet_protocol*, internet_protocol*);
+typedef void (*SortFunc)(internet_protocol* [], int, CompareFunc);
 
 void output(internet_protocol* record)
 {
@@ -40,6 +44,7 @@ int main()
         cout << "1 - Show all records\n";
         cout << "2 - Filter: Skype program\n";
         cout << "3 - Filter: After 08:00:00\n";
+        cout << "4 - Sort records\n";
         cout << "Enter item: ";
         int item;
         cin >> item;
@@ -62,6 +67,38 @@ int main()
             check_function = check_after_8am;
             cout << "***** Sessions after 08:00:00 *****\n\n";
             break;
+        case 4:
+        {
+            SortFunc sort_methods[] = { sort_insertion, sort_quick };
+            CompareFunc compare_criteria[] = { cmp_by_duration_desc, cmp_by_program_and_bytes };
+
+            cout << "Select sort method:\n";
+            cout << "1 - Insertion sort\n";
+            cout << "2 - Quick sort\n";
+            cout << "Enter method: ";
+            int method;
+            cin >> method;
+            if (method < 1 || method > 2) throw "Invalid sort method";
+
+            cout << "\nSelect sort criteria:\n";
+            cout << "1 - By session duration (descending)\n";
+            cout << "2 - By program name (ascending), then total bytes (descending)\n";
+            cout << "Enter criteria: ";
+            int criteria;
+            cin >> criteria;
+            if (criteria < 1 || criteria > 2) throw "Invalid sort criteria";
+
+            SortFunc selected_sort = sort_methods[method - 1];
+            CompareFunc selected_cmp = compare_criteria[criteria - 1];
+            selected_sort(records, size, selected_cmp);
+
+            cout << "\n***** Sorted records *****\n\n";
+            for (int i = 0; i < size; i++)
+            {
+                output(records[i]);
+            }
+            break;
+        }
         default:
             throw "Invalid menu item";
         }
