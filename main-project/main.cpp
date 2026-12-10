@@ -4,8 +4,9 @@ using namespace std;
 
 int main()
 {
-    cout << "L8\n";
-    cout << "Variant 5\n";
-    cout << "D M\n";
+    cout << "Laboratory work #8. GIT\n";
+    cout << "Variant #5. Internet Usage Protocol\n";
+    cout << "Author: Daniil Metelitsa\n";
+    cout << "Group: 26pinzh\n";
     return 0;
 }
